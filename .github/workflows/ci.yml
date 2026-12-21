@@ -63,7 +63,7 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.vars.outputs.image }}:sha-${{ github.sha }}
-          severity: CRITICAL
+          severity: CRITICAL,HIGH
           exit-code: '1'
       - uses: docker/login-action@v3
         with:
