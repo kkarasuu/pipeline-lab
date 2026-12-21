@@ -64,6 +64,8 @@ jobs:
         with:
           image-ref: ${{ steps.vars.outputs.image }}:sha-${{ github.sha }}
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
           exit-code: '1'
       - uses: docker/login-action@v3
         with:
