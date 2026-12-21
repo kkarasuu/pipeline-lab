@@ -34,8 +34,8 @@ services:
       JF_SHARED_DATABASE_USERNAME: artifactory
       JF_SHARED_DATABASE_PASSWORD: password
     ports:
-      - "8081:8081"   # Artifactory API и docker-репозитории (path-метод)
-      - "8082:8082"   # веб-интерфейс (router)
+      - "127.0.0.1:8081:8081"   # Artifactory API и docker-репозитории (path-метод)
+      - "127.0.0.1:8082:8082"   # веб-интерфейс (router)
     volumes:
       - artifactory_data:/var/opt/jfrog/artifactory
       # Ключ кластера: без него JCR падает при первом запуске
@@ -55,3 +55,4 @@ services:
 volumes:
   artifactory_data:
   postgres_data:
+
